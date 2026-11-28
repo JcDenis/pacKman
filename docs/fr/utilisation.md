@@ -109,9 +109,9 @@ Pour agir sur des paquets :
 
 Les actions sont :
 
-* **delete** : supprime les paquets. Il n'y a pas de confirmation ;
+* **delete** : supprime les paquets, après une demande de confirmation ;
 * **copier dans le répertoire des extensions** : copie les paquets dans le dossier des plugins de Dotclear ;
-* **déplacer dans le repertoire des extensions** : copie les paquets, puis les supprime du dépôt ;
+* **déplacer dans le repertoire des extensions** : copie les paquets, puis les supprime du dépôt, après une demande de confirmation ;
 * **copier dans le répertoire des thèmes** et **déplacer dans le repertoire des thèmes** : pareil, vers le dossier des thèmes.
 
 Si aucun paquet n'est coché, la page affiche « Aucun module sélectionné. »
@@ -162,5 +162,5 @@ Sinon, la page affiche « Le chemin vers le second paquetage exporté n'est pas 
 * Avec les réglages par défaut, les deux paquets sont dans le même dossier : chaque paquet apparaît alors deux fois dans la liste du dépôt. Pour l'éviter, rangez le second paquet dans un sous-dossier existant, par exemple `old/%type%-%id%-%version%`.
 * Les paquets contiennent tout le dossier du module, sauf les fichiers exclus.
 * Les paquets ne sont pas téléchargeables depuis la page : récupérez-les dans le dossier du dépôt.
-* Les actions « delete » et « déplacer » n'ont pas de confirmation ni d'annulation.
+* Les actions « delete » et « déplacer » demandent une confirmation, mais ne peuvent pas être annulées ensuite.
 * Le changement de dossier du dépôt ne déplace pas les paquets déjà créés.

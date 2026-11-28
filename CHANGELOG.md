@@ -1,3 +1,7 @@
+pacKman 2026.11.28
+===========================================================
+* [docs] Mention the confirmation before deleting or moving packages
+
 pacKman 2026.11.15.1 - 2026.11.15
 ===========================================================
 * [lang] Do not override core translations

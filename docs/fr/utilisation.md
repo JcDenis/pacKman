@@ -46,7 +46,7 @@ Le bloc « Racine » :
 * **Chemin vers le dépôt** : le dossier où les paquets sont créés. Laissez vide pour utiliser le dossier VAR de Dotclear.
 * **Séparer les thèmes des plugins** : crée un sous-dossier pour les thèmes et un pour les plugins. Voir plus bas.
 
-Le bloc « Fichiers » :
+Le bloc « Fichiers des paquets » :
 
 * **Nom du paquetage exporté** : le nom du premier paquet, sans `.zip`. Par défaut : `%type%-%id%`.
 * **Nom du second paquetage exporté** : un deuxième paquet, créé en même temps. Par défaut : `%type%-%id%-%version%`. Laissez vide pour n'en créer qu'un.
@@ -69,7 +69,7 @@ Le bloc « Contenu » :
 
 * **Fichiers supplémentaires à exclure du paquetage** : des noms séparés par des virgules. Le joker `*` est permis. Par défaut : `*.zip,*.tar,*.tar.gz,.directory,.hg`.
 * **Retirer les commentaires des fichiers** : enlève les commentaires des fichiers PHP dans le paquet. Vos fichiers ne changent pas.
-* **Corriger les retour chariot du contenu des fichiers** : uniformise les fins de ligne dans le paquet.
+* **Corriger les retours chariot du contenu des fichiers** : uniformise les fins de ligne dans le paquet.
 
 Quelques fichiers sont toujours exclus : `.svn`, `.git*`, `.hg*`, `CVS`, `.DS_Store`, `Thumbs.db`, `__MACOSX` et `_disabled`.
 
@@ -109,10 +109,10 @@ Pour agir sur des paquets :
 
 Les actions sont :
 
-* **delete** : supprime les paquets, après une demande de confirmation ;
-* **copier dans le répertoire des extensions** : copie les paquets dans le dossier des plugins de Dotclear ;
-* **déplacer dans le repertoire des extensions** : copie les paquets, puis les supprime du dépôt, après une demande de confirmation ;
-* **copier dans le répertoire des thèmes** et **déplacer dans le repertoire des thèmes** : pareil, vers le dossier des thèmes.
+* **supprimer** : supprime les paquets, après une demande de confirmation ;
+* **copier dans le dossier « extensions »** : copie les paquets dans le dossier des plugins de Dotclear ;
+* **déplacer dans le dossier « extensions »** : copie les paquets, puis les supprime du dépôt, après une demande de confirmation ;
+* **copier dans le dossier « thèmes »** et **déplacer dans le dossier « thèmes »** : pareil, vers le dossier des thèmes.
 
 Si aucun paquet n'est coché, la page affiche « Aucun module sélectionné. »
 
@@ -125,7 +125,7 @@ Dans une liste, les trois boutons « Tout sélectionner », « Pas de sélection
 Quand vous créez un paquet à chaque nouvelle version, le dépôt se remplit.
 Le bouton « Sélectionner les versions anciennes » coche, pour chaque module, tous les paquets d'une version plus ancienne que la dernière.
 
-Choisissez ensuite l'action « delete » et cliquez sur « ok » pour faire le ménage.
+Choisissez ensuite l'action « supprimer » et cliquez sur « ok » pour faire le ménage.
 
 ![Les anciennes versions sont cochées](img/versions-anciennes.png)
 
@@ -136,7 +136,7 @@ Ici, la version 1.1 de `demoplug` est conservée, et les deux paquets de la vers
 L'installation passe par le dossier des plugins de Dotclear.
 
 1. Dans « Dépôt de paquetages », cochez le paquet.
-2. Choisissez « copier dans le répertoire des extensions » et cliquez sur « ok ».
+2. Choisissez « copier dans le dossier « extensions » » et cliquez sur « ok ».
 3. Un onglet « Racine des plugins » apparaît. Cochez le paquet.
 4. Choisissez « installer » et cliquez sur « ok ».
 
@@ -145,7 +145,7 @@ L'installation passe par le dossier des plugins de Dotclear.
 La page affiche « Paquetage installé avec succès. »
 Le plugin apparaît dans « Plugins installés », et le paquet disparaît de « Racine des plugins ».
 
-Pour un thème, utilisez « copier dans le répertoire des thèmes » : l'onglet « Racine des thèmes » propose alors « installer ».
+Pour un thème, utilisez « copier dans le dossier « thèmes » » : l'onglet « Racine des thèmes » propose alors « installer ».
 
 Si le module existe déjà, il est remplacé par le contenu du paquet, même si la version du paquet est plus ancienne.
 
@@ -159,8 +159,8 @@ Sinon, la page affiche « Le chemin vers le second paquetage exporté n'est pas 
 
 ## Ce qu'il faut savoir
 
-* Avec les réglages par défaut, les deux paquets sont dans le même dossier : chaque paquet apparaît alors deux fois dans la liste du dépôt. Pour l'éviter, rangez le second paquet dans un sous-dossier existant, par exemple `old/%type%-%id%-%version%`.
+* Avec les réglages par défaut, les deux paquets d'un module sont dans le même dossier et ont chacun leur ligne dans la liste. Pour les séparer, rangez le second paquet dans un sous-dossier existant, par exemple `old/%type%-%id%-%version%`.
 * Les paquets contiennent tout le dossier du module, sauf les fichiers exclus.
-* Les paquets ne sont pas téléchargeables depuis la page : récupérez-les dans le dossier du dépôt.
-* Les actions « delete » et « déplacer » demandent une confirmation, mais ne peuvent pas être annulées ensuite.
+* Pour télécharger un paquet, cliquez sur le nom de son fichier dans la liste.
+* Les actions « supprimer » et « déplacer » demandent une confirmation, mais ne peuvent pas être annulées ensuite.
 * Le changement de dossier du dépôt ne déplace pas les paquets déjà créés.

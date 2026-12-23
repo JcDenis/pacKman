@@ -17,7 +17,7 @@ A [user guide in French](https://github.com/JcDenis/pacKman/blob/master/docs/fr/
 ## REQUIREMENTS
 
 * Dotclear 2.39
-* PHP 8.1+
+* PHP 8.2+
 * Dotclear super administrator permissions
 * System writable cache directory 
 * System writable directory to put packages. (can be VAR dir)
